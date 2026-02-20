@@ -1,0 +1,12 @@
+{
+  "name": "netlify-file-backup-test-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Test app for browser-consented file backups to Netlify Blobs.",
+  "scripts": {
+    "check": "node --check netlify/functions/backup.js && node --check app.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
