@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netlify File Backup (Test App)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>File Backup Test App</h1>
+    <p class="notice">
+      This app only backs up files that a user explicitly selects. Browsers do not allow websites to silently access all files.
+    </p>
+
+    <section class="card">
+      <h2>1) Choose files / folder</h2>
+      <div class="actions">
+        <button id="pickFolderBtn">Grant Folder Access</button>
+        <button id="pickFilesBtn" type="button">Pick Files (Fallback)</button>
+      </div>
+      <input id="filePicker" type="file" webkitdirectory directory multiple hidden />
+      <p id="folderName" class="muted">No folder selected.</p>
+      <p id="capabilityHint" class="muted small"></p>
+    </section>
+
+    <section class="card">
+      <h2>2) Upload backup to Netlify</h2>
+      <div class="row">
+        <label for="sessionName">Backup name</label>
+        <input id="sessionName" type="text" placeholder="e.g. office-laptop-2026-02-20" />
+      </div>
+      <div class="row">
+        <label for="apiBase">API base URL (optional)</label>
+        <input id="apiBase" type="text" placeholder="Leave blank for same site" />
+      </div>
+      <button id="backupBtn" disabled>Start Backup</button>
+      <progress id="progress" max="100" value="0" hidden></progress>
+      <p id="status" class="muted">Waiting for folder/file permission…</p>
+    </section>
+
+    <section class="card">
+      <h2>Selected files</h2>
+      <ul id="fileList"></ul>
+    </section>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
